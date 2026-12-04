@@ -1,5 +1,8 @@
 import { invoke } from '@tauri-apps/api/core';
-import type { TranscriptionRecord, TranscriptionResult } from '../types/transcription';
+import type {
+  TranscriptionRecord,
+  TranscriptionResult,
+} from '../types/transcription';
 
 export class TranscriptionService {
   /**
@@ -20,7 +23,7 @@ export class TranscriptionService {
         language,
         metadata,
       });
-      
+
       console.log('✅ Transcription saved with ID:', id);
       return id;
     } catch (error) {
@@ -34,7 +37,9 @@ export class TranscriptionService {
    */
   static async listTranscriptions(): Promise<TranscriptionRecord[]> {
     try {
-      const transcriptions = await invoke<TranscriptionRecord[]>('list_transcriptions');
+      const transcriptions = await invoke<TranscriptionRecord[]>(
+        'list_transcriptions'
+      );
       console.log('📋 Loaded transcriptions:', transcriptions.length);
       return transcriptions;
     } catch (error) {
@@ -46,9 +51,14 @@ export class TranscriptionService {
   /**
    * Get a specific transcription by ID
    */
-  static async getTranscription(id: string): Promise<TranscriptionRecord | null> {
+  static async getTranscription(
+    id: string
+  ): Promise<TranscriptionRecord | null> {
     try {
-      const transcription = await invoke<TranscriptionRecord | null>('get_transcription', { id });
+      const transcription = await invoke<TranscriptionRecord | null>(
+        'get_transcription',
+        { id }
+      );
       return transcription;
     } catch (error) {
       console.error('❌ Failed to get transcription:', error);
@@ -88,7 +98,7 @@ export class TranscriptionService {
         text,
         metadata,
       });
-      
+
       if (updated) {
         console.log('✅ Transcription updated:', id);
       } else {
@@ -104,13 +114,16 @@ export class TranscriptionService {
   /**
    * Download audio file to a specific location
    */
-  static async downloadAudioFile(id: string, destinationPath: string): Promise<boolean> {
+  static async downloadAudioFile(
+    id: string,
+    destinationPath: string
+  ): Promise<boolean> {
     try {
       const success = await invoke<boolean>('download_audio_file', {
         id,
         destinationPath,
       });
-      
+
       if (success) {
         console.log('✅ Audio file downloaded to:', destinationPath);
       } else {
@@ -166,7 +179,9 @@ export class TranscriptionService {
   /**
    * Transcribe audio data (existing function)
    */
-  static async transcribeAudio(audioData: number[]): Promise<TranscriptionResult> {
+  static async transcribeAudio(
+    audioData: number[]
+  ): Promise<TranscriptionResult> {
     try {
       const result = await invoke<TranscriptionResult>('transcribe_audio', {
         audioData,
