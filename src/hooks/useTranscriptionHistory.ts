@@ -24,32 +24,35 @@ export const useTranscriptionHistory = () => {
     loadHistory();
   }, []);
 
-  const addTranscription = useCallback(async (
-    text: string,
-    audioData: number[],
-    modelUsed: string,
-    language?: string,
-    metadata: Record<string, string> = {}
-  ) => {
-    try {
-      const id = await TranscriptionService.saveTranscription(
-        text,
-        audioData,
-        modelUsed,
-        language,
-        metadata
-      );
-      
-      // Reload history to get the new transcription
-      const updatedHistory = await TranscriptionService.listTranscriptions();
-      setHistory(updatedHistory);
-      
-      return id;
-    } catch (error) {
-      console.error('Error adding transcription:', error);
-      throw error;
-    }
-  }, []);
+  const addTranscription = useCallback(
+    async (
+      text: string,
+      audioData: number[],
+      modelUsed: string,
+      language?: string,
+      metadata: Record<string, string> = {}
+    ) => {
+      try {
+        const id = await TranscriptionService.saveTranscription(
+          text,
+          audioData,
+          modelUsed,
+          language,
+          metadata
+        );
+
+        // Reload history to get the new transcription
+        const updatedHistory = await TranscriptionService.listTranscriptions();
+        setHistory(updatedHistory);
+
+        return id;
+      } catch (error) {
+        console.error('Error adding transcription:', error);
+        throw error;
+      }
+    },
+    []
+  );
 
   const removeTranscription = useCallback(async (id: string) => {
     try {
@@ -64,24 +67,28 @@ export const useTranscriptionHistory = () => {
     }
   }, []);
 
-  const updateTranscription = useCallback(async (
-    id: string,
-    text?: string,
-    metadata?: Record<string, string>
-  ) => {
-    try {
-      const updated = await TranscriptionService.updateTranscription(id, text, metadata);
-      if (updated) {
-        // Reload history to get the updated transcription
-        const updatedHistory = await TranscriptionService.listTranscriptions();
-        setHistory(updatedHistory);
+  const updateTranscription = useCallback(
+    async (id: string, text?: string, metadata?: Record<string, string>) => {
+      try {
+        const updated = await TranscriptionService.updateTranscription(
+          id,
+          text,
+          metadata
+        );
+        if (updated) {
+          // Reload history to get the updated transcription
+          const updatedHistory =
+            await TranscriptionService.listTranscriptions();
+          setHistory(updatedHistory);
+        }
+        return updated;
+      } catch (error) {
+        console.error('Error updating transcription:', error);
+        throw error;
       }
-      return updated;
-    } catch (error) {
-      console.error('Error updating transcription:', error);
-      throw error;
-    }
-  }, []);
+    },
+    []
+  );
 
   const clearHistory = useCallback(async () => {
     try {
@@ -106,14 +113,20 @@ export const useTranscriptionHistory = () => {
     }
   }, []);
 
-  const downloadAudioFile = useCallback(async (id: string, destinationPath: string) => {
-    try {
-      return await TranscriptionService.downloadAudioFile(id, destinationPath);
-    } catch (error) {
-      console.error('Error downloading audio file:', error);
-      throw error;
-    }
-  }, []);
+  const downloadAudioFile = useCallback(
+    async (id: string, destinationPath: string) => {
+      try {
+        return await TranscriptionService.downloadAudioFile(
+          id,
+          destinationPath
+        );
+      } catch (error) {
+        console.error('Error downloading audio file:', error);
+        throw error;
+      }
+    },
+    []
+  );
 
   const getAudioFilePath = useCallback(async (id: string) => {
     try {

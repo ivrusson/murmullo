@@ -2,11 +2,7 @@ import { useEffect, useState } from 'react';
 import { listen } from '@tauri-apps/api/event';
 
 export type DictationSceneMode =
-  | 'idle'
-  | 'recording'
-  | 'processing'
-  | 'complete'
-  | 'error';
+  'idle' | 'recording' | 'processing' | 'complete' | 'error';
 
 export function useDictationScene(): {
   mode: DictationSceneMode;
